@@ -1,0 +1,2986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASRL — Advanced Semiconductor Research Laboratory | Korea University</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <meta name="description" content="Advanced Semiconductor Research Laboratory (ASRL) at the Department of AI Semiconductor Engineering, Korea University Sejong Campus. Led by Prof. Sungmin Hwang and Prof. Sungjoon Kim, researching memristor arrays, memcapacitors, RRAM, and hardware neuromorphic computing." />
+  <meta name="keywords" content="ASRL, Advanced Semiconductor Research Laboratory, 고려대학교, 고려대 세종, AI반도체공학과, 황성민 교수, 김성준 교수, RRAM, Memristor, Memcapacitor, Neuromorphic Computing, Hardware SNN, In-Memory Computing" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="ASRL — Advanced Semiconductor Research Laboratory" />
+  <meta property="og:description" content="We aim for more than advanced semiconductor technology. Department of AI Semiconductor Engineering, Korea University." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/research_memristor.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ResearchOrganization",
+    "name": "Advanced Semiconductor Research Laboratory (ASRL)",
+    "alternateName": ["ASRL", "고려대학교 ASRL", "Advanced Semiconductor Research Lab"],
+    "description": "Innovative semiconductor devices and materials for advanced, efficient, and reliable AI hardware applications including memristor crossbar arrays and memcapacitor-based hardware spiking neural networks.",
+    "parentOrganization": {
+      "@type": "CollegeOrUniversity",
+      "name": "Korea University Sejong Campus",
+      "department": "Department of AI Semiconductor Engineering"
+    },
+    "member": [
+      {
+        "@type": "Person",
+        "name": "Sungmin Hwang",
+        "jobTitle": "Professor",
+        "email": "mailto:smh88@korea.ac.kr",
+        "telephone": "+82-44-860-5865"
+      },
+      {
+        "@type": "Person",
+        "name": "Sungjoon Kim",
+        "jobTitle": "Professor",
+        "email": "mailto:sungjoonkim@korea.ac.kr",
+        "telephone": "+82-44-860-5882"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #faf9f7;
+      --surface-hover: #f4f2ee;
+      --border: #eae8e4;
+      --border-strong: #d8d4cd;
+      --ink: #141414;
+      --ink-secondary: #525252;
+      --ink-muted: #84817c;
+      --crimson: #8c0027;
+      --crimson-soft: rgba(140, 0, 39, 0.06);
+      --crimson-hover: #6d001e;
+      --green: #146c43;
+      --green-soft: rgba(20, 108, 67, 0.08);
+      --max-w: 1120px;
+      --font-sans: 'Plus Jakarta Sans', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header & Hover Dropdown */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 6px 0;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover { color: var(--ink); }
+    .nav-link.active { color: var(--ink); font-weight: 600; }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--crimson);
+    }
+
+    /* Desktop Dropdown for Members */
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 76px;
+    }
+
+    .nav-caret {
+      opacity: 0.55;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-dropdown:hover .nav-caret {
+      transform: rotate(180deg);
+      opacity: 1;
+      color: var(--crimson);
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% - 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      min-width: 156px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 14px 36px rgba(20, 20, 20, 0.08), 0 2px 6px rgba(20, 20, 20, 0.03);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+      z-index: 60;
+    }
+
+    .nav-dropdown-menu::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 0;
+      right: 0;
+      height: 12px;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .nav-dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-dropdown-item:hover {
+      background: var(--surface);
+      color: var(--crimson);
+    }
+
+    .nav-dropdown-item.active {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 12px 28px 20px;
+    }
+
+    .mobile-menu.open { display: block; }
+    .mobile-menu .nav-link {
+      display: block;
+      padding: 10px 0;
+      font-size: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu .nav-link.active::after { display: none; }
+    .mobile-menu .nav-link.active { color: var(--crimson); }
+    .mobile-menu .nav-link:last-child { border-bottom: none; }
+
+    .mobile-sublinks {
+      display: flex;
+      gap: 16px;
+      padding: 8px 0 12px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-sublink {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .mobile-sublink.active, .mobile-sublink:hover {
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    /* Admin Banner Bar (visible only when logged into Admin Mode) */
+    .admin-bar {
+      display: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .admin-bar.show { display: block; }
+    .admin-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .admin-bar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    .admin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+    .admin-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .admin-bar-btn {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      transition: background 0.15s;
+    }
+    .admin-bar-btn:hover { background: rgba(255,255,255,0.24); }
+    .admin-bar-btn.primary { background: var(--crimson); }
+    .admin-bar-btn.primary:hover { background: var(--crimson-hover); }
+
+    /* Page View Switching */
+    .view-section { display: none; animation: fadeIn 0.28s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Home Hero */
+    .hero {
+      padding: 80px 0 46px;
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--crimson);
+    }
+
+    .hero-acronym {
+      font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .hero-acronym span { color: var(--crimson); }
+
+    .hero-fullname {
+      margin-top: 10px;
+      font-size: clamp(1.18rem, 2.2vw, 1.65rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .typing-row {
+      margin-top: 22px;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 1.8px;
+      height: 1.1em;
+      background: var(--crimson);
+      margin-left: 4px;
+      vertical-align: -2px;
+      animation: softBlink 1.15s ease-in-out infinite;
+    }
+
+    @keyframes softBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.12; }
+    }
+
+    /* Research Dropdown / Accordion directly under Hero */
+    .showcase-dropdown-section {
+      padding-bottom: 68px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .showcase-kicker-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .dd-list { border-top: 1px solid var(--border); }
+    .dd-item { border-bottom: 1px solid var(--border); }
+
+    .dd-trigger {
+      width: 100%;
+      padding: 18px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .dd-trigger:hover .dd-title { color: var(--crimson); }
+
+    .dd-trigger-left {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .dd-num {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dd-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      transition: color 0.18s ease;
+    }
+
+    .dd-meta { font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+
+    .dd-chevron {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .dd-chevron svg { transition: transform 0.25s ease, color 0.2s ease; }
+    .dd-item.open .dd-chevron svg { transform: rotate(180deg); color: var(--crimson); }
+
+    .dd-panel {
+      display: none;
+      padding: 6px 0 28px;
+      animation: fadeIn 0.22s ease;
+    }
+    .dd-item.open .dd-panel { display: block; }
+
+    .figure-frame {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: zoom-in;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .figure-frame:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 36px rgba(20, 20, 20, 0.05);
+    }
+
+    .figure-frame img {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      height: auto;
+      display: block;
+    }
+
+    .figure-caption {
+      margin-top: 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .figure-caption strong { color: var(--ink); font-weight: 600; }
+
+    .doi-link {
+      font-size: 12.8px;
+      color: var(--crimson);
+      font-weight: 500;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .doi-link:hover { text-decoration: underline; }
+
+    /* Section Headers */
+    .section-block {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-block:last-child { border-bottom: none; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .text-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .text-link:hover { color: var(--crimson); }
+
+    /* Principal Investigators Grid on Home — Strictly Aligned Baseline */
+    .pi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .pi-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 24px;
+      align-items: stretch;
+      height: 100%;
+    }
+
+    .pi-photo-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      align-self: start;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .pi-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .pi-body {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .pi-role {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .pi-name {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .pi-affil { font-size: 13.5px; color: var(--ink-muted); margin-top: 2px; }
+
+    .pi-interest {
+      margin-top: 14px;
+      margin-bottom: 18px;
+      font-size: 13.8px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .pi-meta {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .pi-meta-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      line-height: 1.5;
+    }
+
+    .pi-meta-label { color: var(--ink-muted); font-weight: 500; font-size: 12.5px; }
+    .pi-meta-val { color: var(--ink-secondary); min-width: 0; }
+
+    .copy-email {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 0;
+      margin: 0;
+      color: var(--ink);
+      font-weight: 500;
+      text-align: left;
+      line-height: 1.5;
+      transition: color 0.2s;
+    }
+    .copy-email:hover { color: var(--crimson); }
+
+    .copy-badge {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 400;
+      transition: color 0.18s;
+    }
+    .copy-email:hover .copy-badge { color: var(--crimson); }
+
+    /* Editorial List (Publications & News) */
+    .editorial-list { border-top: 1px solid var(--border); }
+
+    .editorial-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 20px;
+      align-items: baseline;
+    }
+
+    .pub-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 32px 84px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .pub-idx {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-date {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pub-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.48;
+      letter-spacing: -0.01em;
+    }
+
+    .pub-authors {
+      margin-top: 5px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    /* Bold ASRL Lab Authors in Publications */
+    .lab-author {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pub-meta-line {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pub-venue { font-size: 13px; font-weight: 600; color: var(--crimson); }
+    .pub-vol { font-size: 12.8px; color: var(--ink-muted); }
+
+    .pub-highlight-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .pub-legend {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* News Photo Styling */
+    .news-body {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+    .news-photo-box {
+      margin-top: 14px;
+      max-width: 560px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: zoom-in;
+    }
+    .news-photo-box img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+    .news-photo-pill {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      padding: 1px 7px;
+      border-radius: 4px;
+      vertical-align: 1px;
+    }
+
+    /* Subpage Header */
+    .page-header {
+      padding: 68px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .page-desc {
+      margin-top: 10px;
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+      max-width: 680px;
+    }
+
+    /* Members Category Filter Bar */
+    .members-subnav {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .members-tab-btn {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 7px 15px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: all 0.18s ease;
+    }
+    .members-tab-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .members-tab-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    /* Research Page */
+    .research-item { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    .research-item:last-child { border-bottom: none; }
+    .research-meta { max-width: 780px; margin-bottom: 28px; }
+    .research-num {
+      font-size: 12px; font-weight: 600; color: var(--crimson);
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .research-title {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 600; letter-spacing: -0.02em; line-height: 1.3;
+    }
+    .research-desc { margin-top: 10px; font-size: 15px; color: var(--ink-secondary); }
+
+    /* Members Page — Large Portrait Cards */
+    .members-cat-block.hidden { display: none; }
+
+    .prof-full-card {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .prof-contact-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .cv-block h4 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--crimson);
+      margin-bottom: 12px;
+    }
+
+    .cv-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .cv-list li { font-size: 13.8px; color: var(--ink-secondary); line-height: 1.55; }
+    .cv-period { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+
+    .member-group { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    .member-group:last-child { border-bottom: none; }
+
+    .member-group-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .student-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .student-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 10px 28px rgba(20, 20, 20, 0.05);
+    }
+
+    .student-photo-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--crimson);
+      overflow: hidden;
+    }
+
+    .student-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .student-info { padding: 16px 18px 18px; }
+    .student-name { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+    .student-sub { font-size: 13px; color: var(--ink-secondary); margin-top: 4px; word-break: break-all; }
+
+    /* Publications Filters */
+    .pub-controls {
+      padding: 28px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .filter-btn {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: all 0.18s;
+    }
+    .filter-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .filter-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    .year-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: all 0.18s;
+    }
+    .year-btn:hover { color: var(--ink); background: var(--surface); }
+    .year-btn.active { color: var(--crimson); background: var(--crimson-soft); font-weight: 600; }
+
+    .search-input {
+      width: 260px;
+      max-width: 100%;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-input:focus { border-color: var(--crimson); background: var(--bg); }
+
+    .pub-year-heading {
+      margin-top: 34px;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Contact Page */
+    .contact-grid {
+      padding: 48px 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .contact-card {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .contact-card h3 { font-size: 20px; font-weight: 600; margin-top: 4px; }
+    .contact-rows { margin-top: 22px; border-top: 1px solid var(--border); }
+    .contact-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      font-size: 14px;
+      align-items: baseline;
+    }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-label { color: var(--ink-muted); font-weight: 500; }
+    .contact-val { color: var(--ink); }
+
+    /* ================= ADMIN PANEL VIEW ================= */
+    .admin-shell { padding: 40px 0 80px; }
+
+    .admin-login-card {
+      max-width: 540px;
+      margin: 24px auto;
+      padding: 36px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+    .admin-login-card h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .admin-login-desc { margin-top: 8px; font-size: 14px; color: var(--ink-secondary); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-label { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+    .form-hint { font-size: 12px; color: var(--ink-muted); }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13.8px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--crimson);
+      background: #ffffff;
+    }
+    .form-textarea { resize: vertical; min-height: 84px; line-height: 1.55; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .btn-primary { background: var(--crimson); color: #ffffff; }
+    .btn-primary:hover { background: var(--crimson-hover); }
+    .btn-dark { background: var(--ink); color: #ffffff; }
+    .btn-dark:hover { opacity: 0.88; }
+    .btn-outline { background: var(--bg); color: var(--ink); border: 1px solid var(--border-strong); }
+    .btn-outline:hover { background: var(--surface); }
+    .btn-danger { color: #b42318; border: 1px solid #f5c2c0; background: #fff5f5; padding: 5px 10px; font-size: 12.5px; }
+    .btn-danger:hover { background: #fee4e2; }
+    .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+
+    .admin-workspace { display: none; }
+    .admin-workspace.open { display: block; }
+
+    .admin-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      margin-bottom: 24px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .admin-panel-box {
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      margin-bottom: 24px;
+    }
+    .admin-panel-box h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+
+    .admin-item-list { margin-top: 16px; border-top: 1px solid var(--border); }
+    .admin-item-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .admin-item-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .admin-thumb {
+      width: 44px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .admin-item-title { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .admin-item-sub { font-size: 12.8px; color: var(--ink-secondary); margin-top: 2px; }
+
+    .upload-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .upload-preview-img {
+      width: 64px;
+      height: 80px;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .upload-preview-img.has-img { display: block; }
+
+    .author-preview-box {
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .publish-log {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #18181b;
+      color: #e4e4e7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .publish-log.show { display: block; }
+
+    .pending-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+    .pending-badge.clean {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 44px 0;
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand { display: flex; align-items: center; gap: 16px; }
+    .footer-brand img { height: 34px; width: auto; display: block; }
+    .footer-text { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+    .footer-right { display: flex; align-items: center; gap: 16px; }
+    .admin-footer-link {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      transition: all 0.18s;
+    }
+    .admin-footer-link:hover {
+      color: var(--crimson);
+      border-color: var(--border);
+      background: var(--surface);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 15, 15, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1280px, 95vw);
+      max-height: 92vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+      background: #fff;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.14);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .pi-grid, .contact-grid, .cv-grid { grid-template-columns: 1fr; }
+      .student-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .prof-full-card { grid-template-columns: 190px 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 720px) {
+      .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 0 20px; }
+      nav.desktop-nav { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .brand img { height: 34px; }
+      .nav-inner { height: 66px; }
+      .hero { padding: 54px 0 34px; }
+      .pi-card { grid-template-columns: 126px 1fr; gap: 18px; }
+      .prof-full-card { grid-template-columns: 1fr; gap: 24px; }
+      .prof-full-card .pi-photo-wrap { max-width: 210px; }
+      .editorial-row { grid-template-columns: 1fr; gap: 4px; }
+      .pub-row { grid-template-columns: 28px 1fr; gap: 4px 10px; }
+      .pub-row .row-date { grid-column: 2; margin-bottom: 2px; }
+      .pub-row .pub-content { grid-column: 2; }
+      .search-input { width: 100%; }
+      .dd-meta { display: none; }
+    }
+
+    @media (max-width: 440px) {
+      .student-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Admin Active Indicator Bar -->
+  <div class="admin-bar" id="adminTopBanner">
+    <div class="container admin-bar-inner">
+      <div class="admin-bar-badge">
+        <span class="admin-dot"></span>
+        <span id="adminBannerLabel">Admin Mode</span>
+      </div>
+      <div class="admin-bar-actions">
+        <button class="admin-bar-btn primary" data-route="admin">Admin Panel</button>
+        <button class="admin-bar-btn" id="adminQuickLogout">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#home" data-route="home" aria-label="ASRL Home">
+        <img src="images/logo_mark.png" alt="ASRL — Advanced Semiconductor Research Laboratory" />
+      </a>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-route="home">Home</a>
+        <a href="#research" class="nav-link" data-route="research">Research</a>
+
+        <div class="nav-dropdown" id="membersNavDropdown">
+          <a href="#members" class="nav-link" data-route="members" data-member-cat="all">
+            Members
+            <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <div class="nav-dropdown-menu" role="menu" aria-label="Members Categories">
+            <a href="#members-professors" class="nav-dropdown-item" data-route="members" data-member-cat="professors" role="menuitem">Professors</a>
+            <a href="#members-students" class="nav-dropdown-item" data-route="members" data-member-cat="students" role="menuitem">Students</a>
+            <a href="#members-alumni" class="nav-dropdown-item" data-route="members" data-member-cat="alumni" role="menuitem">Alumni</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown" id="publicationsNavDropdown">
+          <a href="#publications" class="nav-link" data-route="publications">
+            Publications
+            <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <div class="nav-dropdown-menu" role="menu" aria-label="Publications Categories">
+            <a href="#publications-journals" class="nav-dropdown-item" data-route="publications" data-pub-cat="journals" role="menuitem">Journals</a>
+            <a href="#publications-conferences" class="nav-dropdown-item" data-route="publications" data-pub-cat="conferences" role="menuitem">Conferences</a>
+            <a href="#publications-patents" class="nav-dropdown-item" data-route="publications" data-pub-cat="patents" role="menuitem">Patents</a>
+          </div>
+        </div>
+        <a href="#news" class="nav-link" data-route="news">News</a>
+        <a href="#contact" class="nav-link" data-route="contact">Contact</a>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" class="nav-link active" data-route="home">Home</a>
+      <a href="#research" class="nav-link" data-route="research">Research</a>
+      <a href="#members" class="nav-link" data-route="members" data-member-cat="all">Members</a>
+      <div class="mobile-sublinks">
+        <a href="#members-professors" class="mobile-sublink" data-route="members" data-member-cat="professors">Professors</a>
+        <a href="#members-students" class="mobile-sublink" data-route="members" data-member-cat="students">Students</a>
+        <a href="#members-alumni" class="mobile-sublink" data-route="members" data-member-cat="alumni">Alumni</a>
+      </div>
+      <a href="#publications" class="nav-link" data-route="publications">Publications</a>
+      <div class="mobile-sublinks">
+        <a href="#publications-journals" class="mobile-sublink" data-route="publications" data-pub-cat="journals">Journals</a>
+        <a href="#publications-conferences" class="mobile-sublink" data-route="publications" data-pub-cat="conferences">Conferences</a>
+        <a href="#publications-patents" class="mobile-sublink" data-route="publications" data-pub-cat="patents">Patents</a>
+      </div>
+      <a href="#news" class="nav-link" data-route="news">News</a>
+      <a href="#contact" class="nav-link" data-route="contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME VIEW ================= -->
+    <section id="view-home" class="view-section active">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-eyebrow">Department of AI Semiconductor Engineering · Korea University</div>
+          <h1 class="hero-acronym">ASRL<span>.</span></h1>
+          <p class="hero-fullname">Advanced Semiconductor Research Laboratory</p>
+          <div class="typing-row" aria-live="polite">
+            <span id="typedText"></span><span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Collapsible Dropdown for Crossbar Research Figures (closed by default) -->
+        <div class="showcase-dropdown-section">
+          <div class="showcase-kicker-row">
+            <div class="section-kicker" style="margin-bottom:0;">Research Highlights</div>
+            <a href="#research" class="text-link" data-route="research">Research Overview →</a>
+          </div>
+          <div class="dd-list">
+            <div class="dd-item">
+              <button class="dd-trigger" type="button" aria-expanded="false">
+                <span class="dd-trigger-left">
+                  <span class="dd-num">01</span>
+                  <span class="dd-title">Memristive Crossbar Array</span>
+                  <span class="dd-meta">ACS Nano, 2024</span>
+                </span>
+                <span class="dd-chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="dd-panel">
+                <div class="figure-frame js-lightbox-trigger" data-src="images/research_memristor.png" title="Click to enlarge">
+                  <img src="images/research_memristor.png" alt="Novel Memristive Architecture with Self-Compliance for Neuromorphic Computing" />
+                </div>
+                <div class="figure-caption">
+                  <div>
+                    <strong>Memristive Architectures Exploiting Self-Compliance Multilevel Implementation on 1 kb Crossbar Arrays</strong>
+                    &nbsp;— Kim et al. (2024), ACS Nano
+                  </div>
+                  <a class="doi-link" href="https://doi.org/10.1021/acsnano.4c06942" target="_blank" rel="noopener">DOI: 10.1021/acsnano.4c06942 ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="dd-item">
+              <button class="dd-trigger" type="button" aria-expanded="false">
+                <span class="dd-trigger-left">
+                  <span class="dd-num">02</span>
+                  <span class="dd-title">Memcapacitor Crossbar Array</span>
+                  <span class="dd-meta">Advanced Science, 2023</span>
+                </span>
+                <span class="dd-chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="dd-panel">
+                <div class="figure-frame js-lightbox-trigger" data-src="images/research_memcapacitor.png" title="Click to enlarge">
+                  <img src="images/research_memcapacitor.png" alt="Novel Memcapacitor Devices for Hardware Spiking Neural Networks" />
+                </div>
+                <div class="figure-caption">
+                  <div>
+                    <strong>Memcapacitor crossbar array with charge trap NAND flash structure for neuromorphic computing</strong>
+                    &nbsp;— Hwang et al. (2023), Advanced Science
+                  </div>
+                  <a class="doi-link" href="https://doi.org/10.1002/advs.202303817" target="_blank" rel="noopener">DOI: 10.1002/advs.202303817 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Principal Investigators -->
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Faculty</div>
+              <h2 class="section-title">Principal Investigators</h2>
+            </div>
+            <a href="#members" class="text-link" data-route="members" data-member-cat="all">All Members →</a>
+          </div>
+          <div class="pi-grid" id="homePiGrid"></div>
+        </div>
+
+        <!-- Recent Journal Publications (auto-populated with latest year) -->
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Recent Work</div>
+              <h2 class="section-title" id="homeRecentPubsHeading">Recent Journal Publications</h2>
+            </div>
+            <a href="#publications" class="text-link" data-route="publications">All Publications →</a>
+          </div>
+          <div class="editorial-list" id="homeRecentPubs"></div>
+        </div>
+
+        <!-- Lab News -->
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Updates</div>
+              <h2 class="section-title">Lab News</h2>
+            </div>
+            <a href="#news" class="text-link" data-route="news">All News →</a>
+          </div>
+          <div class="editorial-list" id="homeNewsMount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH VIEW ================= -->
+    <section id="view-research" class="view-section">
+      <div class="container">
+        <div class="page-header">
+          <div class="section-kicker">Research Interests</div>
+          <h1 class="page-title">Research</h1>
+          <p class="page-desc">
+            Today, the semiconductor industry's progress has exploded. In line with worldwide AI semiconductor flows, we research innovative semiconductor devices and materials for advanced, efficient, and reliable applications.
+          </p>
+        </div>
+
+        <article class="research-item">
+          <div class="research-meta">
+            <div class="research-num">01 / Neuromorphic Hardware</div>
+            <h2 class="research-title">Hardware Spiking Neural Networks Based on Memcapacitors</h2>
+            <p class="research-desc">
+              Device and array fabrication, characterization and modeling, implementation of hardware SNNs, and HW-SW co-optimization.
+            </p>
+          </div>
+          <div class="figure-frame js-lightbox-trigger" data-src="images/research_memcapacitor.png" title="Click to enlarge">
+            <img src="images/research_memcapacitor.png" alt="Novel Memcapacitor Devices for Hardware Spiking Neural Networks" />
+          </div>
+          <div class="figure-caption">
+            <div><strong>Memcapacitor crossbar array with charge trap NAND flash structure for neuromorphic computing</strong> — Hwang et al. (2023), Advanced Science</div>
+            <a class="doi-link" href="https://doi.org/10.1002/advs.202303817" target="_blank" rel="noopener">DOI: 10.1002/advs.202303817 ↗</a>
+          </div>
+        </article>
+
+        <article class="research-item">
+          <div class="research-meta">
+            <div class="research-num">02 / Emerging Memory Arrays</div>
+            <h2 class="research-title">Memristor Arrays for Neuromorphic Systems</h2>
+            <p class="research-desc">
+              Reliable memristor structure, process optimization, neural network simulation, array measurement, and vector-matrix multiplication.
+            </p>
+          </div>
+          <div class="figure-frame js-lightbox-trigger" data-src="images/research_memristor.png" title="Click to enlarge">
+            <img src="images/research_memristor.png" alt="Novel Memristive Architecture with Self-Compliance for Neuromorphic Computing" />
+          </div>
+          <div class="figure-caption">
+            <div><strong>Memristive Architectures Exploiting Self-Compliance Multilevel Implementation on 1 kb Crossbar Arrays for Online and Offline Learning Neuromorphic Applications</strong> — Kim et al. (2024), ACS Nano</div>
+            <a class="doi-link" href="https://doi.org/10.1021/acsnano.4c06942" target="_blank" rel="noopener">DOI: 10.1021/acsnano.4c06942 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= MEMBERS VIEW ================= -->
+    <section id="view-members" class="view-section">
+      <div class="container">
+        <div class="page-header">
+          <div class="section-kicker" id="membersKicker">People</div>
+          <h1 class="page-title" id="membersTitle">Members</h1>
+          <p class="page-desc" id="membersDesc">Principal investigators, graduate researchers, undergraduate interns, and alumni of ASRL.</p>
+          <div class="members-subnav" role="tablist" aria-label="Member categories">
+            <button class="members-tab-btn active" data-route="members" data-member-cat="all" role="tab">All</button>
+            <button class="members-tab-btn" data-route="members" data-member-cat="professors" role="tab">Professors</button>
+            <button class="members-tab-btn" data-route="members" data-member-cat="students" role="tab">Students</button>
+            <button class="members-tab-btn" data-route="members" data-member-cat="alumni" role="tab">Alumni</button>
+          </div>
+        </div>
+
+        <div class="members-cat-block" id="membersBlockProfessors"></div>
+        <div class="members-cat-block" id="membersBlockStudents"></div>
+        <div class="members-cat-block" id="membersBlockAlumni"></div>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS VIEW ================= -->
+    <section id="view-publications" class="view-section">
+      <div class="container">
+        <div class="page-header">
+          <div class="section-kicker" id="pubKicker">Publications · Academic Output</div>
+          <h1 class="page-title" id="pubTitle">Journals</h1>
+          <p class="page-desc" id="pubDesc">Peer-reviewed international journal articles published by ASRL.</p>
+        </div>
+
+        <div class="pub-controls">
+          <div class="filter-group" id="pubTypeFilters"></div>
+          <div class="filter-group" id="pubYearFilters"></div>
+          <input type="search" id="pubSearch" class="search-input" placeholder="Search title, author, journal..." aria-label="Search publications" />
+        </div>
+
+        <div class="pub-legend" id="pubLegend">
+          <span><strong class="lab-author">Bold</strong>: ASRL member &nbsp;·&nbsp; † Co-first author &nbsp;·&nbsp; * Corresponding author</span>
+          <span id="pubResultCount"></span>
+        </div>
+
+        <div id="pubListMount" style="padding-bottom: 64px;"></div>
+      </div>
+    </section>
+
+    <!-- ================= NEWS VIEW ================= -->
+    <section id="view-news" class="view-section">
+      <div class="container">
+        <div class="page-header">
+          <div class="section-kicker">Announcements</div>
+          <h1 class="page-title">Lab News</h1>
+          <p class="page-desc">Awards, honors, and recent announcements from ASRL.</p>
+        </div>
+
+        <div class="editorial-list" id="newsPageMount" style="margin: 40px 0 80px;"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT VIEW ================= -->
+    <section id="view-contact" class="view-section">
+      <div class="container">
+        <div class="page-header">
+          <div class="section-kicker">Get in Touch</div>
+          <h1 class="page-title">Contact</h1>
+          <p class="page-desc">
+            Department of AI Semiconductor Engineering, Korea University Sejong Campus (과학기술1관). Prospective graduate and undergraduate students are welcome to contact the professors or representative students.
+          </p>
+        </div>
+        <div class="contact-grid" id="contactGridMount"></div>
+      </div>
+    </section>
+
+    <!-- ================= ADMIN VIEW ================= -->
+    <section id="view-admin" class="view-section">
+      <div class="container">
+        <div class="page-header">
+          <div class="section-kicker">Restricted Access</div>
+          <h1 class="page-title">Admin Panel</h1>
+          <p class="page-desc">
+            연구실 관리자 전용 페이지입니다. GitHub 저장소 쓰기 권한이 있는 관리자 토큰으로 인증해야 실제 홈페이지에 구성원, 사진, 논문, 뉴스를 반영할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="admin-shell">
+          <!-- Login Box -->
+          <div class="admin-login-card" id="adminLoginCard">
+            <h2>GitHub 관리자 인증</h2>
+            <p class="admin-login-desc">
+              GitHub Fine-grained Personal Access Token은 서버나 코드에 저장되지 않으며, 권한이 있는 관리자만 직접 게시할 수 있습니다.
+            </p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="ghOwner">GitHub 아이디 (Owner)</label>
+                <input class="form-input" id="ghOwner" placeholder="예: ku-asrl" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ghRepo">저장소 이름 (Repository)</label>
+                <input class="form-input" id="ghRepo" placeholder="예: asrl-homepage" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ghBranch">브랜치 (Branch)</label>
+                <input class="form-input" id="ghBranch" value="main" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ghToken">Personal Access Token (PAT)</label>
+                <input class="form-input" type="password" id="ghToken" placeholder="github_pat_..." />
+              </div>
+              <div class="form-field full">
+                <span class="form-hint">토큰은 현재 브라우저 세션에만 보관되며, GitHub 서버에서 쓰기(push) 권한을 직접 검증합니다.</span>
+              </div>
+              <div class="form-field full" style="flex-direction: row; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
+                <button class="btn btn-primary" id="btnGhLogin" type="button">GitHub 관리자 로그인</button>
+                <button class="btn btn-outline" id="btnLocalAdmin" type="button">미리보기 테스트 모드 (로컬 체험)</button>
+              </div>
+              <div class="form-field full">
+                <span class="form-hint" id="adminLoginStatus" style="color: var(--crimson); font-weight: 500;"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Workspace -->
+          <div class="admin-workspace" id="adminWorkspace">
+            <div class="admin-top-bar">
+              <div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <strong id="adminModeTitle" style="font-size:15px;">관리자 모드</strong>
+                  <span class="pending-badge clean" id="pendingBadge">변경사항 없음</span>
+                </div>
+                <div class="form-hint" id="adminRepoHint" style="margin-top:4px;"></div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button class="btn btn-primary" id="btnPublishGitHub" type="button">GitHub에 게시 (Publish)</button>
+                <button class="btn btn-outline" id="btnDownloadDataJs" type="button">data.js 백업 다운로드</button>
+                <button class="btn btn-outline" id="btnAdminLogout" type="button">로그아웃</button>
+              </div>
+            </div>
+
+            <div class="publish-log" id="publishLog"></div>
+
+            <div class="admin-tabs">
+              <button class="filter-btn active" data-admin-tab="members">Members 관리</button>
+              <button class="filter-btn" data-admin-tab="publications">Publications 관리</button>
+              <button class="filter-btn" data-admin-tab="news">News 관리</button>
+            </div>
+
+            <!-- Tab 1: Members -->
+            <div class="admin-tab-pane" id="adminTab-members">
+              <div class="admin-panel-box">
+                <h3>구성원 추가 및 사진 업로드</h3>
+                <p class="form-hint">새 학생이나 졸업생을 등록하면 Publications의 연구실 저자 볼드 표기에도 자동 반영됩니다.</p>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="mCategory">소속 그룹</label>
+                    <select class="form-select" id="mCategory">
+                      <option value="student:0">M.S. &amp; Ph.D. Course</option>
+                      <option value="student:1">M.S. Course</option>
+                      <option value="student:2">Undergraduate Students</option>
+                      <option value="alumni:0">Alumni (B.S.)</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="mName">영문 이름 (필수)</label>
+                    <input class="form-input" id="mName" placeholder="예: Gildong Hong" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="mSub">이메일 또는 졸업 후 소속 (필수)</label>
+                    <input class="form-input" id="mSub" placeholder="예: hong@korea.ac.kr 또는 Samsung Electronics" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="mPhoto">프로필 사진 업로드 (권장 비율 4:5)</label>
+                    <input class="form-input" type="file" id="mPhoto" accept="image/*" />
+                    <div class="upload-preview-row">
+                      <img class="upload-preview-img" id="mPhotoPreview" alt="Member preview" />
+                      <span class="form-hint" id="mPhotoInfo">원본 화질 그대로 업로드됩니다.</span>
+                    </div>
+                  </div>
+                  <div class="form-field full">
+                    <button class="btn btn-dark" id="btnAddMember" type="button" style="width:fit-content;">구성원 추가</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="admin-panel-box">
+                <h3>등록된 구성원 목록</h3>
+                <div id="adminMemberListMount"></div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Publications -->
+            <div class="admin-tab-pane" id="adminTab-publications" style="display:none;">
+              <div class="admin-panel-box">
+                <h3>저널 · 학회 · 특허 추가</h3>
+                <p class="form-hint">저자 입력 시 우리 연구실 구성원 이름은 자동으로 볼드체 처리됩니다.</p>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="pType">구분</label>
+                    <select class="form-select" id="pType">
+                      <option value="journals">Journal</option>
+                      <option value="conferences">Conference</option>
+                      <option value="patents">Patent</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="pYear">연도 (필수)</label>
+                    <input class="form-input" id="pYear" value="2026" placeholder="예: 2026" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="pDate">게재/발표 월 (필수)</label>
+                    <input class="form-input" id="pDate" placeholder="예: Dec. 2026" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="pVenue">저널명 / 학회명 (필수)</label>
+                    <input class="form-input" id="pVenue" placeholder="예: Advanced Functional Materials" />
+                  </div>
+                  <div class="form-field full">
+                    <label class="form-label" for="pTitle">논문 제목 (필수)</label>
+                    <input class="form-input" id="pTitle" placeholder="Paper title..." />
+                  </div>
+                  <div class="form-field full">
+                    <label class="form-label" for="pAuthors">저자 (필수 — † 공동1저자, * 교신저자)</label>
+                    <input class="form-input" id="pAuthors" placeholder="예: Seongbin Kwon, Sungmin Hwang*, and Sungjoon Kim*" />
+                    <div class="author-preview-box" id="pAuthorPreview">미리보기: 저자 이름을 입력하면 우리 연구실 구성원만 볼드체로 표시됩니다.</div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="pVol">권·호·쪽수 (선택)</label>
+                    <input class="form-input" id="pVol" placeholder="예: Vol. 36, pp. 1234-1240" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="pDoi">DOI (선택)</label>
+                    <input class="form-input" id="pDoi" placeholder="예: 10.1021/acsnano.4c06942" />
+                  </div>
+                  <div class="form-field full">
+                    <label class="form-label" for="pHighlight">강조 뱃지 (선택)</label>
+                    <input class="form-input" id="pHighlight" placeholder="예: Front Cover, Best Paper Award" />
+                  </div>
+                  <div class="form-field full">
+                    <button class="btn btn-dark" id="btnAddPub" type="button" style="width:fit-content;">논문/실적 추가</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="admin-panel-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                  <h3>등록된 실적 목록</h3>
+                  <select class="form-select" id="adminPubListFilter" style="width:180px;">
+                    <option value="journals">Journals</option>
+                    <option value="conferences">Conferences</option>
+                    <option value="patents">Patents</option>
+                  </select>
+                </div>
+                <div class="admin-item-list" id="adminPubListMount"></div>
+              </div>
+            </div>
+
+            <!-- Tab 3: News -->
+            <div class="admin-tab-pane" id="adminTab-news" style="display:none;">
+              <div class="admin-panel-box">
+                <h3>뉴스 게시글 작성 및 사진 업로드</h3>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="nDate">날짜 (필수)</label>
+                    <input class="form-input" id="nDate" placeholder="예: 2026. 12" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="nPhoto">첨부 사진 업로드 (선택)</label>
+                    <input class="form-input" type="file" id="nPhoto" accept="image/*" />
+                    <div class="upload-preview-row">
+                      <img class="upload-preview-img" id="nPhotoPreview" alt="News preview" style="width:96px;height:64px;" />
+                      <span class="form-hint" id="nPhotoInfo">시상식, 학회 발표, 연구실 사진 등 첨부 가능</span>
+                    </div>
+                  </div>
+                  <div class="form-field full">
+                    <label class="form-label" for="nTitle">제목 (필수)</label>
+                    <input class="form-input" id="nTitle" placeholder="예: 권성빈 학생 Advanced Functional Materials 논문 게재" />
+                  </div>
+                  <div class="form-field full">
+                    <label class="form-label" for="nDetail">상세 내용 (선택)</label>
+                    <textarea class="form-textarea" id="nDetail" placeholder="세부 설명을 입력하세요..."></textarea>
+                  </div>
+                  <div class="form-field full">
+                    <button class="btn btn-dark" id="btnAddNews" type="button" style="width:fit-content;">뉴스 게시 추가</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="admin-panel-box">
+                <h3>등록된 뉴스 목록</h3>
+                <div class="admin-item-list" id="adminNewsListMount"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="images/logo_mark.png" alt="ASRL" />
+        <div class="footer-text">
+          <strong style="color: var(--ink); font-weight: 600;">Advanced Semiconductor Research Laboratory</strong><br />
+          Department of AI Semiconductor Engineering, Korea University Sejong Campus
+        </div>
+      </div>
+      <div class="footer-right">
+        <span class="footer-text">© 2026 ASRL. All rights reserved.</span>
+        <a href="#admin" class="admin-footer-link" data-route="admin">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+    <img id="lightboxImg" src="" alt="Enlarged image" />
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script src="data.js"></script>
+
+  <script>
+    const DATA = window.ASRL_DATA;
+
+    // Pending uploaded files queue for GitHub publish: { path -> { base64, dataUri } }
+    const pendingUploads = new Map();
+    let hasUnsavedChanges = false;
+    let adminSession = {
+      loggedIn: false,
+      mode: null, // 'github' | 'local'
+      owner: "",
+      repo: "",
+      branch: "main",
+      token: ""
+    };
+
+    // -----------------------------
+    // Utilities
+    // -----------------------------
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function getLabMemberNames() {
+      const set = new Set();
+      (DATA.professors || []).forEach(p => { if (p.name) set.add(p.name.trim()); });
+      (DATA.studentGroups || []).forEach(g => (g.members || []).forEach(m => { if (m.name) set.add(m.name.trim()); }));
+      (DATA.alumniGroups || []).forEach(g => (g.members || []).forEach(m => { if (m.name) set.add(m.name.trim()); }));
+      return [...set];
+    }
+
+    // Bold ONLY ASRL lab members (exact full-name match; distinguishes Sungjoon Kim vs external Sungjun Kim)
+    function formatAuthors(authorsStr) {
+      const safe = escapeHtml(authorsStr);
+      const names = getLabMemberNames();
+      if (!names.length) return safe;
+      const escapedNames = names
+        .slice()
+        .sort((a, b) => b.length - a.length)
+        .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const regex = new RegExp(`(^|[\\s,;])(${escapedNames.join("|")})(?=[\\s,;*†‡]|$)`, "g");
+      return safe.replace(regex, '$1<strong class="lab-author">$2</strong>');
+    }
+
+    function getDisplaySrc(imgPath) {
+      if (!imgPath) return "";
+      if (pendingUploads.has(imgPath)) {
+        return pendingUploads.get(imgPath).dataUri;
+      }
+      return imgPath;
+    }
+
+    function markChanged() {
+      hasUnsavedChanges = true;
+      updatePendingBadge();
+    }
+
+    function updatePendingBadge() {
+      const badge = document.getElementById("pendingBadge");
+      if (!badge) return;
+      if (hasUnsavedChanges) {
+        const imgCount = pendingUploads.size;
+        badge.textContent = imgCount > 0 ? `미게시 변경사항 (새 사진 ${imgCount}장)` : "미게시 변경사항 있음";
+        badge.classList.remove("clean");
+      } else {
+        badge.textContent = "최신 상태";
+        badge.classList.add("clean");
+      }
+    }
+
+    // -----------------------------
+    // 1. Calm Typing Animation
+    // -----------------------------
+    const phrases = [
+      "We aim for more than advanced semiconductor technology.",
+      "Memristor and memcapacitor crossbar arrays for neuromorphic computing.",
+      "Innovative semiconductor devices and materials for AI hardware.",
+      "Hardware-software co-optimization for reliable in-memory computing."
+    ];
+    const typedEl = document.getElementById("typedText");
+    let pIdx = 0, cIdx = 0, deleting = false;
+
+    function tickTyping() {
+      const current = phrases[pIdx];
+      if (!deleting) {
+        cIdx++;
+        typedEl.textContent = current.slice(0, cIdx);
+        if (cIdx === current.length) {
+          deleting = true;
+          setTimeout(tickTyping, 3200);
+          return;
+        }
+        setTimeout(tickTyping, 92 + Math.random() * 28);
+      } else {
+        cIdx--;
+        typedEl.textContent = current.slice(0, cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          pIdx = (pIdx + 1) % phrases.length;
+          setTimeout(tickTyping, 520);
+          return;
+        }
+        setTimeout(tickTyping, 42);
+      }
+    }
+    tickTyping();
+
+    // -----------------------------
+    // 2. Collapsible Dropdowns & Lightbox
+    // -----------------------------
+    document.querySelectorAll(".dd-trigger").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".dd-item");
+        const willOpen = !item.classList.contains("open");
+        document.querySelectorAll(".dd-item").forEach(other => {
+          other.classList.remove("open");
+          other.querySelector(".dd-trigger").setAttribute("aria-expanded", "false");
+        });
+        if (willOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    function openLightbox(src) {
+      if (!src) return;
+      lightboxImg.src = src;
+      lightbox.classList.add("open");
+    }
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+
+    // -----------------------------
+    // 3. Public Render Functions (Re-callable after Admin edits!)
+    // -----------------------------
+    function getInitials(name) {
+      return String(name || "").split(" ").map(s => s[0] || "").join("").slice(0, 2).toUpperCase();
+    }
+
+    function renderProfessors() {
+      // Home PI Cards
+      document.getElementById("homePiGrid").innerHTML = DATA.professors.map(p => `
+        <article class="pi-card">
+          <div class="pi-photo-wrap">
+            <img src="${getDisplaySrc(p.img)}" alt="${escapeHtml(p.displayName)}" />
+          </div>
+          <div class="pi-body">
+            <div class="pi-role">${escapeHtml(p.role)}</div>
+            <h3 class="pi-name">${escapeHtml(p.name)}</h3>
+            <p class="pi-affil">${escapeHtml(p.degree)}</p>
+            <p class="pi-interest">${escapeHtml(p.interests)}</p>
+            <div class="pi-meta">
+              <div class="pi-meta-row">
+                <span class="pi-meta-label">Office</span>
+                <span class="pi-meta-val">${escapeHtml(p.office)}</span>
+              </div>
+              <div class="pi-meta-row">
+                <span class="pi-meta-label">Tel.</span>
+                <span class="pi-meta-val">${escapeHtml(p.tel)}</span>
+              </div>
+              <div class="pi-meta-row">
+                <span class="pi-meta-label">E-mail</span>
+                <span class="pi-meta-val">
+                  <button class="copy-email" data-copy="${escapeHtml(p.email)}">
+                    ${escapeHtml(p.email)} <span class="copy-badge">Copy</span>
+                  </button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // Members Page Professors
+      document.getElementById("membersBlockProfessors").innerHTML = DATA.professors.map(p => `
+        <article class="prof-full-card">
+          <div class="pi-photo-wrap">
+            <img src="${getDisplaySrc(p.img)}" alt="${escapeHtml(p.displayName)}" />
+          </div>
+          <div>
+            <div class="pi-role">${escapeHtml(p.role)}</div>
+            <h2 class="pi-name">${escapeHtml(p.displayName)}</h2>
+            <p class="pi-affil">${escapeHtml(p.affiliation)}</p>
+            <div class="prof-contact-bar">
+              <span>${escapeHtml(p.office)}</span>
+              <span>${escapeHtml(p.tel)}</span>
+              <button class="copy-email" data-copy="${escapeHtml(p.email)}">${escapeHtml(p.email)} <span class="copy-badge">Copy</span></button>
+            </div>
+            <p class="pi-interest" style="margin-bottom: 0;">
+              <strong>Research Interests:</strong> ${escapeHtml(p.interests)}
+            </p>
+            <div class="cv-grid">
+              <div class="cv-block">
+                <h4>Research Experiences</h4>
+                <ul class="cv-list">
+                  ${p.experiences.map(e => `<li><span class="cv-period">${escapeHtml(e.period)}</span>${escapeHtml(e.desc)}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="cv-block">
+                <h4>Education</h4>
+                <ul class="cv-list">
+                  ${p.education.map(e => `<li><span class="cv-period">${escapeHtml(e.period)}</span>${escapeHtml(e.desc)}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // Contact Page Cards
+      document.getElementById("contactGridMount").innerHTML = DATA.professors.map(p => `
+        <div class="contact-card">
+          <div class="pi-role">${escapeHtml(p.role)}</div>
+          <h3>${escapeHtml(p.displayName)}</h3>
+          <div class="contact-rows">
+            <div class="contact-row">
+              <div class="contact-label">E-mail</div>
+              <div class="contact-val">
+                <button class="copy-email" data-copy="${escapeHtml(p.email)}">${escapeHtml(p.email)} <span class="copy-badge">Copy</span></button>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Tel.</div>
+              <div class="contact-val">${escapeHtml(p.tel)}</div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Office</div>
+              <div class="contact-val">${escapeHtml(p.office)}</div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">대표학생</div>
+              <div class="contact-val">
+                ${escapeHtml(p.repStudent)} &nbsp;·&nbsp; <button class="copy-email" data-copy="${escapeHtml(p.repEmail)}" style="display:inline-flex;">${escapeHtml(p.repEmail)} <span class="copy-badge">Copy</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderMemberGroupsHtml(groups) {
+      return groups.map(g => `
+        <div class="member-group">
+          <h3 class="member-group-title">${escapeHtml(g.title)} <span class="count-pill">${g.members.length}</span></h3>
+          <div class="student-grid">
+            ${g.members.map(m => {
+              const src = getDisplaySrc(m.img);
+              const isMail = m.isEmail !== false && String(m.sub || "").includes("@");
+              return `
+                <article class="student-card">
+                  <div class="student-photo-wrap">
+                    ${src
+                      ? `<img src="${src}" alt="${escapeHtml(m.name)}" onerror="this.remove(); this.parentElement.textContent='${getInitials(m.name)}';" />`
+                      : getInitials(m.name)
+                    }
+                  </div>
+                  <div class="student-info">
+                    <div class="student-name">${escapeHtml(m.name)}</div>
+                    <div class="student-sub">
+                      ${isMail
+                        ? `<button class="copy-email" data-copy="${escapeHtml(m.sub)}" title="Click to copy email" style="font-size:13px;font-weight:400;color:var(--ink-secondary);">${escapeHtml(m.sub)}</button>`
+                        : escapeHtml(m.sub)
+                      }
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderMembers() {
+      document.getElementById("membersBlockStudents").innerHTML = renderMemberGroupsHtml(DATA.studentGroups);
+      document.getElementById("membersBlockAlumni").innerHTML = renderMemberGroupsHtml(DATA.alumniGroups);
+    }
+
+    function renderPubRowHtml(p, idxNum) {
+      const doiClean = String(p.doi || "").trim();
+      const doiHtml = doiClean
+        ? `<a class="doi-link" href="https://doi.org/${encodeURI(doiClean.replace(/^https?:\/\/doi\.org\//i, ''))}" target="_blank" rel="noopener">DOI ↗</a>`
+        : "";
+      const volHtml = p.vol ? `<span class="pub-vol">${escapeHtml(p.vol)}</span>` : "";
+      const hlHtml = p.highlight ? `<span class="pub-highlight-tag">${escapeHtml(p.highlight)}</span>` : "";
+      return `
+        <div class="pub-row">
+          <div class="pub-idx">${String(idxNum).padStart(2, "0")}</div>
+          <div class="row-date">${escapeHtml(p.date)}</div>
+          <div class="pub-content">
+            <div class="pub-title">${escapeHtml(p.title)}</div>
+            <div class="pub-authors">${formatAuthors(p.authors)}</div>
+            <div class="pub-meta-line">
+              <span class="pub-venue">${escapeHtml(p.venue)}</span>
+              ${volHtml}
+              ${hlHtml}
+              ${doiHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let activePubType = "journals";
+    let activePubYear = "all";
+    let searchQuery = "";
+
+    const pubTypeFiltersEl = document.getElementById("pubTypeFilters");
+    const pubYearFiltersEl = document.getElementById("pubYearFilters");
+    const pubListMount = document.getElementById("pubListMount");
+    const pubResultCount = document.getElementById("pubResultCount");
+
+    function renderHomeRecentPubs() {
+      const journalYears = [...new Set(DATA.publications.journals.map(p => p.year))].sort((a, b) => Number(b) - Number(a));
+      const latestJournalYear = journalYears[0] || "";
+      if (latestJournalYear) {
+        document.getElementById("homeRecentPubsHeading").textContent = `${latestJournalYear} Journal Publications`;
+        const recentList = DATA.publications.journals.filter(p => p.year === latestJournalYear);
+        document.getElementById("homeRecentPubs").innerHTML = recentList.map((p, i) => renderPubRowHtml(p, i + 1)).join("");
+      } else {
+        document.getElementById("homeRecentPubs").innerHTML = "";
+      }
+    }
+
+    function renderPubTypeButtons() {
+      const types = [
+        { key: "journals", label: "Journals" },
+        { key: "conferences", label: "Conferences" },
+        { key: "patents", label: "Patents" }
+      ];
+      pubTypeFiltersEl.innerHTML = types.map(t => `
+        <button class="filter-btn ${activePubType === t.key ? "active" : ""}" data-type="${t.key}">
+          ${t.label} (${DATA.publications[t.key].length})
+        </button>
+      `).join("");
+    }
+
+    function renderPubYearButtons() {
+      const years = [...new Set(DATA.publications[activePubType].map(p => p.year))].sort((a, b) => Number(b) - Number(a));
+      if (activePubYear !== "all" && !years.includes(activePubYear)) {
+        activePubYear = "all";
+      }
+      pubYearFiltersEl.innerHTML = `
+        <button class="year-btn ${activePubYear === "all" ? "active" : ""}" data-year="all">All</button>
+        ${years.map(y => `<button class="year-btn ${activePubYear === y ? "active" : ""}" data-year="${y}">${y}</button>`).join("")}
+      `;
+    }
+
+    function renderPublications() {
+      const sourceList = DATA.publications[activePubType];
+      const list = sourceList.filter(p => {
+        const yearOk = activePubYear === "all" || p.year === activePubYear;
+        const q = searchQuery.trim().toLowerCase();
+        const searchOk = !q || p.title.toLowerCase().includes(q) || p.authors.toLowerCase().includes(q) || p.venue.toLowerCase().includes(q);
+        return yearOk && searchOk;
+      });
+
+      pubResultCount.textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
+
+      if (!list.length) {
+        pubListMount.innerHTML = `<p style="padding: 40px 0; color: var(--ink-muted); font-size: 14px;">No matching publications found.</p>`;
+        return;
+      }
+
+      const grouped = {};
+      list.forEach(item => {
+        if (!grouped[item.year]) grouped[item.year] = [];
+        grouped[item.year].push(item);
+      });
+
+      const years = Object.keys(grouped).sort((a, b) => Number(b) - Number(a));
+      pubListMount.innerHTML = years.map(y => `
+        <h3 class="pub-year-heading">${escapeHtml(y)} <span class="count-pill">${grouped[y].length}</span></h3>
+        <div class="editorial-list">
+          ${grouped[y].map((p, i) => renderPubRowHtml(p, i + 1)).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderNews() {
+      document.getElementById("homeNewsMount").innerHTML = DATA.news.slice(0, 5).map(n => `
+        <div class="editorial-row">
+          <div class="row-date">${escapeHtml(n.date)}</div>
+          <div class="pub-title">
+            <a href="#news" data-route="news">${escapeHtml(n.title)}</a>
+            ${n.img ? `<span class="news-photo-pill">Photo</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("newsPageMount").innerHTML = DATA.news.map(n => {
+        const src = getDisplaySrc(n.img);
+        return `
+          <div class="editorial-row">
+            <div class="row-date">${escapeHtml(n.date)}</div>
+            <div>
+              <div class="pub-title">${escapeHtml(n.title)}</div>
+              ${n.detail ? `<div class="news-body">${escapeHtml(n.detail)}</div>` : ""}
+              ${src ? `<div class="news-photo-box js-lightbox-trigger" data-src="${src}" title="Click to enlarge"><img src="${src}" alt="${escapeHtml(n.title)}" /></div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAllPublic() {
+      renderProfessors();
+      renderMembers();
+      renderHomeRecentPubs();
+      renderPubTypeButtons();
+      renderPubYearButtons();
+      renderPublications();
+      renderNews();
+    }
+
+    const pubHeaderMeta = {
+      journals: {
+        kicker: "Publications · Academic Output",
+        title: "Journals",
+        desc: "Peer-reviewed international journal articles published by ASRL."
+      },
+      conferences: {
+        kicker: "Publications · Academic Output",
+        title: "Conferences",
+        desc: "International and domestic conference proceedings presented by ASRL."
+      },
+      patents: {
+        kicker: "Publications · Intellectual Property",
+        title: "Patents",
+        desc: "Registered and pending patents from ASRL."
+      }
+    };
+
+    function setPublicationsCategory(cat, syncHash = false) {
+      if (!pubHeaderMeta[cat]) cat = "journals";
+      activePubType = cat;
+      activePubYear = "all";
+      const meta = pubHeaderMeta[cat];
+      document.getElementById("pubKicker").textContent = meta.kicker;
+      document.getElementById("pubTitle").textContent = meta.title;
+      document.getElementById("pubDesc").textContent = meta.desc;
+
+      renderPubTypeButtons();
+      renderPubYearButtons();
+      renderPublications();
+
+      document.querySelectorAll(".nav-dropdown-item[data-pub-cat], .mobile-sublink[data-pub-cat]").forEach(el => {
+        el.classList.toggle("active", el.dataset.pubCat === cat);
+      });
+
+      if (syncHash) {
+        history.replaceState(null, "", `#publications-${cat}`);
+        document.title = `${meta.title} | ASRL — Korea University`;
+      }
+    }
+
+    // Publication filter listeners
+    pubTypeFiltersEl.addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      setPublicationsCategory(btn.dataset.type, true);
+    });
+
+    pubYearFiltersEl.addEventListener("click", e => {
+      const btn = e.target.closest(".year-btn");
+      if (!btn) return;
+      activePubYear = btn.dataset.year;
+      renderPubYearButtons();
+      renderPublications();
+    });
+
+    document.getElementById("pubSearch").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderPublications();
+    });
+
+    // -----------------------------
+    // 4. Members Category Filter Logic
+    // -----------------------------
+    const memberHeaderMeta = {
+      all: { kicker: "People", title: "Members", desc: "Principal investigators, graduate researchers, undergraduate interns, and alumni of ASRL." },
+      professors: { kicker: "Members · Faculty", title: "Professors", desc: "Principal investigators leading research at the Advanced Semiconductor Research Laboratory." },
+      students: { kicker: "Members · Researchers", title: "Students", desc: "M.S. & Ph.D. candidates, M.S. candidates, and undergraduate researchers at ASRL." },
+      alumni: { kicker: "Members · Graduates", title: "Alumni", desc: "Graduates of the Advanced Semiconductor Research Laboratory." }
+    };
+
+    function setMembersCategory(cat) {
+      if (!memberHeaderMeta[cat]) cat = "all";
+      const meta = memberHeaderMeta[cat];
+      document.getElementById("membersKicker").textContent = meta.kicker;
+      document.getElementById("membersTitle").textContent = meta.title;
+      document.getElementById("membersDesc").textContent = meta.desc;
+
+      document.getElementById("membersBlockProfessors").classList.toggle("hidden", !(cat === "all" || cat === "professors"));
+      document.getElementById("membersBlockStudents").classList.toggle("hidden", !(cat === "all" || cat === "students"));
+      document.getElementById("membersBlockAlumni").classList.toggle("hidden", !(cat === "all" || cat === "alumni"));
+
+      document.querySelectorAll(".members-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.memberCat === cat);
+      });
+      document.querySelectorAll(".nav-dropdown-item[data-member-cat], .mobile-sublink[data-member-cat]").forEach(el => {
+        el.classList.toggle("active", el.dataset.memberCat === cat);
+      });
+    }
+
+    // -----------------------------
+    // 5. Admin Panel Logic (GitHub API Direct Publish + Local Test Mode)
+    // -----------------------------
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function slugifyFilename(prefix, name, origFileName) {
+      const extMatch = String(origFileName || "").match(/\.([a-zA-Z0-9]+)$/);
+      const ext = extMatch ? extMatch[1].toLowerCase() : "jpg";
+      const clean = String(name || "item").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "upload";
+      const stamp = Date.now().toString().slice(-5);
+      return `images/${prefix}_${clean}_${stamp}.${ext}`;
+    }
+
+    function openAdminWorkspace() {
+      document.getElementById("adminLoginCard").style.display = "none";
+      document.getElementById("adminWorkspace").classList.add("open");
+      document.getElementById("adminTopBanner").classList.add("show");
+      const modeTitle = document.getElementById("adminModeTitle");
+      const repoHint = document.getElementById("adminRepoHint");
+      const pubBtn = document.getElementById("btnPublishGitHub");
+      const bannerLabel = document.getElementById("adminBannerLabel");
+
+      if (adminSession.mode === "github") {
+        modeTitle.textContent = "GitHub 관리자 연결됨";
+        repoHint.textContent = `대상 저장소: ${adminSession.owner}/${adminSession.repo} (${adminSession.branch}) — 게시 시 30~60초 내 실제 사이트에 반영됩니다.`;
+        bannerLabel.textContent = `Admin Connected · ${adminSession.owner}/${adminSession.repo}`;
+        pubBtn.style.display = "inline-flex";
+      } else {
+        modeTitle.textContent = "로컬 미리보기 테스트 모드";
+        repoHint.textContent = "현재 브라우저 화면에서 추가/수정/삭제 및 사진 업로드를 자유롭게 테스트할 수 있습니다. 실제 사이트 반영은 GitHub 관리자 로그인 후 이용하세요.";
+        bannerLabel.textContent = "Admin Preview Mode (Local)";
+        pubBtn.style.display = "none";
+      }
+      updatePendingBadge();
+      renderAdminLists();
+    }
+
+    function logoutAdmin() {
+      adminSession = { loggedIn: false, mode: null, owner: "", repo: "", branch: "main", token: "" };
+      sessionStorage.removeItem("asrl_gh_admin");
+      document.getElementById("adminLoginCard").style.display = "block";
+      document.getElementById("adminWorkspace").classList.remove("open");
+      document.getElementById("adminTopBanner").classList.remove("show");
+      document.getElementById("adminLoginStatus").textContent = "";
+      showToast("관리자 로그아웃 완료");
+    }
+
+    // Auto-fill owner/repo if hosted on *.github.io
+    (function autoDetectGitHubRepo() {
+      const host = location.hostname || "";
+      if (host.endsWith(".github.io")) {
+        const owner = host.replace(".github.io", "");
+        const seg = (location.pathname || "/").split("/").filter(Boolean)[0] || `${owner}.github.io`;
+        document.getElementById("ghOwner").value = owner;
+        document.getElementById("ghRepo").value = seg;
+      }
+      const saved = sessionStorage.getItem("asrl_gh_admin");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.token && parsed.owner && parsed.repo) {
+            adminSession = { ...parsed, loggedIn: true, mode: "github" };
+            openAdminWorkspace();
+          }
+        } catch (_) {}
+      }
+    })();
+
+    document.getElementById("btnGhLogin").addEventListener("click", async () => {
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const branch = document.getElementById("ghBranch").value.trim() || "main";
+      const token = document.getElementById("ghToken").value.trim();
+      const statusEl = document.getElementById("adminLoginStatus");
+
+      if (!owner || !repo || !token) {
+        statusEl.textContent = "GitHub 아이디, 저장소 이름, Personal Access Token을 모두 입력해 주세요.";
+        return;
+      }
+
+      statusEl.style.color = "var(--ink-secondary)";
+      statusEl.textContent = "GitHub 저장소 권한을 확인하는 중...";
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+        if (!res.ok) {
+          throw new Error(res.status === 401 ? "토큰 인증 실패 (유효하지 않은 토큰)" : `저장소 접근 불가 (HTTP ${res.status})`);
+        }
+        const repoInfo = await res.json();
+        if (!repoInfo.permissions || !repoInfo.permissions.push) {
+          throw new Error("이 토큰에는 저장소 쓰기(Contents: Read and Write) 권한이 없습니다.");
+        }
+        adminSession = { loggedIn: true, mode: "github", owner, repo, branch, token };
+        sessionStorage.setItem("asrl_gh_admin", JSON.stringify({ owner, repo, branch, token }));
+        statusEl.textContent = "";
+        openAdminWorkspace();
+        showToast("GitHub 관리자 인증 성공");
+      } catch (err) {
+        statusEl.style.color = "var(--crimson)";
+        statusEl.textContent = "인증 실패: " + err.message;
+      }
+    });
+
+    document.getElementById("btnLocalAdmin").addEventListener("click", () => {
+      adminSession = { loggedIn: true, mode: "local", owner: "", repo: "", branch: "main", token: "" };
+      openAdminWorkspace();
+      showToast("로컬 미리보기 테스트 모드로 열렸습니다.");
+    });
+
+    document.getElementById("btnAdminLogout").addEventListener("click", logoutAdmin);
+    document.getElementById("adminQuickLogout").addEventListener("click", logoutAdmin);
+
+    // Admin Tabs switching
+    document.querySelectorAll("[data-admin-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.adminTab;
+        document.querySelectorAll("[data-admin-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".admin-tab-pane").forEach(p => {
+          p.style.display = p.id === `adminTab-${target}` ? "block" : "none";
+        });
+      });
+    });
+
+    // Live image previews for Member & News upload
+    document.getElementById("mPhoto").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      const img = document.getElementById("mPhotoPreview");
+      const info = document.getElementById("mPhotoInfo");
+      if (!file) { img.classList.remove("has-img"); info.textContent = "원본 화질 그대로 업로드됩니다."; return; }
+      const uri = await readFileAsDataUrl(file);
+      img.src = uri;
+      img.classList.add("has-img");
+      info.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+    });
+
+    document.getElementById("nPhoto").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      const img = document.getElementById("nPhotoPreview");
+      const info = document.getElementById("nPhotoInfo");
+      if (!file) { img.classList.remove("has-img"); info.textContent = "시상식, 학회 발표, 연구실 사진 등 첨부 가능"; return; }
+      const uri = await readFileAsDataUrl(file);
+      img.src = uri;
+      img.classList.add("has-img");
+      info.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+    });
+
+    // Live bold preview for Publication Authors
+    document.getElementById("pAuthors").addEventListener("input", e => {
+      const val = e.target.value.trim();
+      document.getElementById("pAuthorPreview").innerHTML = val
+        ? `미리보기: ${formatAuthors(val)}`
+        : "미리보기: 저자 이름을 입력하면 우리 연구실 구성원만 볼드체로 표시됩니다.";
+    });
+
+    // Add Member
+    document.getElementById("btnAddMember").addEventListener("click", async () => {
+      const catVal = document.getElementById("mCategory").value;
+      const name = document.getElementById("mName").value.trim();
+      const sub = document.getElementById("mSub").value.trim();
+      const file = document.getElementById("mPhoto").files?.[0];
+
+      if (!name || !sub) {
+        showToast("영문 이름과 이메일/소속을 입력해 주세요.");
+        return;
+      }
+
+      const [kind, idxStr] = catVal.split(":");
+      const groupIdx = Number(idxStr);
+      const targetGroup = kind === "student" ? DATA.studentGroups[groupIdx] : DATA.alumniGroups[groupIdx];
+
+      let imgPath = "";
+      if (file) {
+        const dataUri = await readFileAsDataUrl(file);
+        const base64 = dataUri.split(",")[1];
+        imgPath = slugifyFilename(kind === "student" ? "student" : "alumni", name, file.name);
+        pendingUploads.set(imgPath, { base64, dataUri });
+      }
+
+      targetGroup.members.push({
+        name,
+        sub,
+        img: imgPath,
+        isEmail: sub.includes("@")
+      });
+
+      document.getElementById("mName").value = "";
+      document.getElementById("mSub").value = "";
+      document.getElementById("mPhoto").value = "";
+      document.getElementById("mPhotoPreview").classList.remove("has-img");
+      document.getElementById("mPhotoInfo").textContent = "원본 화질 그대로 업로드됩니다.";
+
+      markChanged();
+      renderAllPublic();
+      renderAdminLists();
+      showToast(`구성원 추가됨: ${name}`);
+    });
+
+    // Add Publication
+    document.getElementById("btnAddPub").addEventListener("click", () => {
+      const type = document.getElementById("pType").value;
+      const year = document.getElementById("pYear").value.trim();
+      const date = document.getElementById("pDate").value.trim();
+      const title = document.getElementById("pTitle").value.trim();
+      const authors = document.getElementById("pAuthors").value.trim();
+      const venue = document.getElementById("pVenue").value.trim();
+      const vol = document.getElementById("pVol").value.trim();
+      const doi = document.getElementById("pDoi").value.trim();
+      const highlight = document.getElementById("pHighlight").value.trim();
+
+      if (!year || !date || !title || !authors || !venue) {
+        showToast("연도, 월, 제목, 저자, 저널/학회명은 필수입니다.");
+        return;
+      }
+
+      DATA.publications[type].unshift({ year, date, authors, title, venue, vol, doi, highlight });
+
+      ["pDate", "pTitle", "pAuthors", "pVenue", "pVol", "pDoi", "pHighlight"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("pAuthorPreview").textContent = "미리보기: 저자 이름을 입력하면 우리 연구실 구성원만 볼드체로 표시됩니다.";
+
+      markChanged();
+      renderAllPublic();
+      renderAdminLists();
+      showToast("논문/실적이 추가되었습니다.");
+    });
+
+    // Add News
+    document.getElementById("btnAddNews").addEventListener("click", async () => {
+      const date = document.getElementById("nDate").value.trim();
+      const title = document.getElementById("nTitle").value.trim();
+      const detail = document.getElementById("nDetail").value.trim();
+      const file = document.getElementById("nPhoto").files?.[0];
+
+      if (!date || !title) {
+        showToast("날짜와 제목은 필수입니다.");
+        return;
+      }
+
+      let imgPath = "";
+      if (file) {
+        const dataUri = await readFileAsDataUrl(file);
+        const base64 = dataUri.split(",")[1];
+        imgPath = slugifyFilename("news", date, file.name);
+        pendingUploads.set(imgPath, { base64, dataUri });
+      }
+
+      DATA.news.unshift({ date, title, detail, img: imgPath });
+
+      document.getElementById("nDate").value = "";
+      document.getElementById("nTitle").value = "";
+      document.getElementById("nDetail").value = "";
+      document.getElementById("nPhoto").value = "";
+      document.getElementById("nPhotoPreview").classList.remove("has-img");
+      document.getElementById("nPhotoInfo").textContent = "시상식, 학회 발표, 연구실 사진 등 첨부 가능";
+
+      markChanged();
+      renderAllPublic();
+      renderAdminLists();
+      showToast("뉴스 게시글이 추가되었습니다.");
+    });
+
+    function renderAdminLists() {
+      // Members list
+      const allMemberBlocks = [
+        ...DATA.studentGroups.map((g, gi) => ({ kind: "student", gi, group: g })),
+        ...DATA.alumniGroups.map((g, gi) => ({ kind: "alumni", gi, group: g }))
+      ];
+      document.getElementById("adminMemberListMount").innerHTML = allMemberBlocks.map(b => `
+        <div style="margin-top:18px;">
+          <div style="font-size:13px;font-weight:700;color:var(--crimson);margin-bottom:6px;">${escapeHtml(b.group.title)} (${b.group.members.length})</div>
+          <div class="admin-item-list" style="margin-top:0;">
+            ${b.group.members.map((m, mi) => `
+              <div class="admin-item-row">
+                <div class="admin-item-left">
+                  <img class="admin-thumb" src="${getDisplaySrc(m.img)}" alt="${escapeHtml(m.name)}" onerror="this.style.visibility='hidden'" />
+                  <div>
+                    <div class="admin-item-title">${escapeHtml(m.name)}</div>
+                    <div class="admin-item-sub">${escapeHtml(m.sub)}</div>
+                  </div>
+                </div>
+                <button class="btn btn-danger" data-del-member="${b.kind}:${b.gi}:${mi}" type="button">삭제</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      // Publications list
+      const pubFilter = document.getElementById("adminPubListFilter").value;
+      const pubs = DATA.publications[pubFilter] || [];
+      document.getElementById("adminPubListMount").innerHTML = pubs.map((p, pi) => `
+        <div class="admin-item-row">
+          <div style="min-width:0;">
+            <div class="admin-item-title">[${escapeHtml(p.date)}] ${escapeHtml(p.title)}</div>
+            <div class="admin-item-sub">${formatAuthors(p.authors)} — <strong>${escapeHtml(p.venue)}</strong></div>
+          </div>
+          <button class="btn btn-danger" data-del-pub="${pubFilter}:${pi}" type="button" style="flex-shrink:0;">삭제</button>
+        </div>
+      `).join("");
+
+      // News list
+      document.getElementById("adminNewsListMount").innerHTML = DATA.news.map((n, ni) => `
+        <div class="admin-item-row">
+          <div class="admin-item-left">
+            ${n.img ? `<img class="admin-thumb" src="${getDisplaySrc(n.img)}" alt="" style="width:64px;height:48px;" />` : ""}
+            <div>
+              <div class="admin-item-title">[${escapeHtml(n.date)}] ${escapeHtml(n.title)}</div>
+              ${n.detail ? `<div class="admin-item-sub">${escapeHtml(n.detail)}</div>` : ""}
+            </div>
+          </div>
+          <button class="btn btn-danger" data-del-news="${ni}" type="button" style="flex-shrink:0;">삭제</button>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("adminPubListFilter").addEventListener("change", renderAdminLists);
+
+    // Build clean data.js text for GitHub publish or download
+    function serializeDataJs() {
+      const header = `/**\n * ASRL Website Data (Updated via Admin Panel: ${new Date().toISOString()})\n */\n\n`;
+      return header + "window.ASRL_DATA = " + JSON.stringify(DATA, null, 2) + ";\n";
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    async function githubPutFile(path, base64Content, commitMsg) {
+      const { owner, repo, branch, token } = adminSession;
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
+      const headers = {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+      let sha = undefined;
+      const checkRes = await fetch(`${url}?ref=${encodeURIComponent(branch)}`, { headers });
+      if (checkRes.ok) {
+        const existing = await checkRes.json();
+        sha = existing.sha;
+      }
+      const body = { message: commitMsg, content: base64Content, branch };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(url, { method: "PUT", headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        const errJson = await putRes.json().catch(() => ({}));
+        throw new Error(`${path} 업로드 실패 (HTTP ${putRes.status}: ${errJson.message || "Error"})`);
+      }
+    }
+
+    document.getElementById("btnPublishGitHub").addEventListener("click", async () => {
+      if (adminSession.mode !== "github") return;
+      const logEl = document.getElementById("publishLog");
+      logEl.classList.add("show");
+      logEl.textContent = "GitHub 저장소에 게시를 시작합니다...\n";
+
+      try {
+        for (const [imgPath, fileObj] of pendingUploads.entries()) {
+          logEl.textContent += `• 사진 업로드 중: ${imgPath}...\n`;
+          await githubPutFile(imgPath, fileObj.base64, `Upload ${imgPath} via ASRL Admin`);
+        }
+        logEl.textContent += "• data.js 업데이트 중...\n";
+        const dataJsStr = serializeDataJs();
+        await githubPutFile("data.js", utf8ToBase64(dataJsStr), "Update ASRL data.js via Admin Panel");
+
+        pendingUploads.clear();
+        hasUnsavedChanges = false;
+        updatePendingBadge();
+        logEl.textContent += "✓ 완료! GitHub Pages가 약 30~60초 후 자동으로 새 내용을 반영합니다.";
+        showToast("GitHub 게시 완료!");
+      } catch (err) {
+        logEl.textContent += `✕ 오류: ${err.message}`;
+        showToast("게시 중 오류 발생");
+      }
+    });
+
+    document.getElementById("btnDownloadDataJs").addEventListener("click", () => {
+      const blob = new Blob([serializeDataJs()], { type: "application/javascript;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "data.js";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("data.js 다운로드 완료");
+    });
+
+    // -----------------------------
+    // 6. Routing, Dynamic Page Titles, Global Delegated Clicks
+    // -----------------------------
+    const validRoutes = ["home", "research", "members", "publications", "news", "contact", "admin"];
+    const routeTitles = {
+      home: "ASRL — Advanced Semiconductor Research Laboratory | Korea University",
+      research: "Research | ASRL — Korea University",
+      members: "Members | ASRL — Korea University",
+      publications: "Publications | ASRL — Korea University",
+      news: "Lab News | ASRL — Korea University",
+      contact: "Contact | ASRL — Korea University",
+      admin: "Admin Panel | ASRL — Korea University"
+    };
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileToggle = document.getElementById("mobileToggle");
+
+    function navigate(route, subCat = "all") {
+      if (!validRoutes.includes(route)) route = "home";
+      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+      document.getElementById("view-" + route).classList.add("active");
+      document.querySelectorAll(".nav-link").forEach(a => {
+        a.classList.toggle("active", a.dataset.route === route);
+      });
+      document.querySelectorAll(".nav-dropdown-item, .mobile-sublink").forEach(el => {
+        el.classList.remove("active");
+      });
+      if (route === "members") {
+        setMembersCategory(subCat);
+        const catTitle = subCat === "all" ? "Members" : (memberHeaderMeta[subCat]?.title || "Members");
+        document.title = `${catTitle} | ASRL — Korea University`;
+      } else if (route === "publications") {
+        const pubCat = pubHeaderMeta[subCat] ? subCat : "journals";
+        setPublicationsCategory(pubCat, false);
+        document.title = `${pubHeaderMeta[pubCat].title} | ASRL — Korea University`;
+      } else {
+        document.title = routeTitles[route];
+      }
+      mobileMenu.classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function navigateFromHash() {
+      const raw = location.hash.replace("#", "") || "home";
+      if (raw.startsWith("members-")) {
+        navigate("members", raw.replace("members-", ""));
+      } else if (raw.startsWith("publications-")) {
+        navigate("publications", raw.replace("publications-", ""));
+      } else if (raw === "publications") {
+        navigate("publications", "journals");
+      } else {
+        navigate(raw, "all");
+      }
+    }
+
+    document.addEventListener("click", e => {
+      // Lightbox delegation (works for dynamically added news photos too!)
+      const lbEl = e.target.closest(".js-lightbox-trigger");
+      if (lbEl) {
+        openLightbox(lbEl.dataset.src);
+        return;
+      }
+
+      // Route links
+      const routeEl = e.target.closest("[data-route]");
+      if (routeEl) {
+        e.preventDefault();
+        const r = routeEl.dataset.route;
+        let subCat = "all";
+        let newHash = `#${r}`;
+        if (r === "members") {
+          subCat = routeEl.dataset.memberCat || "all";
+          newHash = subCat !== "all" ? `#members-${subCat}` : "#members";
+        } else if (r === "publications") {
+          subCat = routeEl.dataset.pubCat || "journals";
+          newHash = routeEl.dataset.pubCat ? `#publications-${subCat}` : "#publications";
+        }
+        history.pushState(null, "", newHash);
+        navigate(r, subCat);
+        if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
+        return;
+      }
+
+      // Copy email
+      const copyEl = e.target.closest("[data-copy]");
+      if (copyEl) {
+        const text = copyEl.dataset.copy;
+        navigator.clipboard?.writeText(text);
+        showToast("Copied: " + text);
+        return;
+      }
+
+      // Admin delete member
+      const delMem = e.target.closest("[data-del-member]");
+      if (delMem) {
+        const [kind, gi, mi] = delMem.dataset.delMember.split(":");
+        const group = kind === "student" ? DATA.studentGroups[Number(gi)] : DATA.alumniGroups[Number(gi)];
+        const removed = group.members.splice(Number(mi), 1)[0];
+        markChanged();
+        renderAllPublic();
+        renderAdminLists();
+        showToast(`삭제됨: ${removed.name}`);
+        return;
+      }
+
+      // Admin delete publication
+      const delPub = e.target.closest("[data-del-pub]");
+      if (delPub) {
+        const [ptype, pi] = delPub.dataset.delPub.split(":");
+        DATA.publications[ptype].splice(Number(pi), 1);
+        markChanged();
+        renderAllPublic();
+        renderAdminLists();
+        showToast("실적이 삭제되었습니다.");
+        return;
+      }
+
+      // Admin delete news
+      const delNews = e.target.closest("[data-del-news]");
+      if (delNews) {
+        DATA.news.splice(Number(delNews.dataset.delNews), 1);
+        markChanged();
+        renderAllPublic();
+        renderAdminLists();
+        showToast("뉴스가 삭제되었습니다.");
+        return;
+      }
+    });
+
+    mobileToggle.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+    window.addEventListener("hashchange", navigateFromHash);
+
+    // Initial render
+    renderAllPublic();
+    navigateFromHash();
+  </script>
+</body>
+</html>
