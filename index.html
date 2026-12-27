@@ -1056,6 +1056,20 @@
     .contact-label { color: var(--ink-muted); font-weight: 500; }
     .contact-val { color: var(--ink); }
 
+    /* Join Us Page */
+    .join-grid { padding: 48px 0 72px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
+    .join-grid h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .join-grid p, .join-grid li { font-size: 14.5px; color: var(--ink-secondary); }
+    .join-grid ul { padding-left: 18px; }
+    .join-grid li + li { margin-top: 6px; }
+    .join-mail { margin-top: 20px; border-top: 1px solid var(--border); }
+    .join-mail a { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 16px; padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 14.5px; font-weight: 600; transition: color 0.18s; }
+    .join-mail a:hover { color: var(--crimson); }
+    .join-mail span { font-size: 13px; font-weight: 400; color: var(--ink-secondary); }
+    .join-grid .text-link { display: inline-block; margin-top: 16px; color: var(--crimson); }
+    @media (max-width: 680px) { .join-grid { grid-template-columns: 1fr; gap: 36px; } }
+    @media (min-width: 681px) and (max-width: 900px) { nav.desktop-nav { gap: 13px; } .nav-link { white-space: nowrap; } }
+
     /* ================= ADMIN PANEL VIEW ================= */
     .admin-shell { padding: 40px 0 80px; }
 
@@ -1407,6 +1421,7 @@
           </div>
         </div>
         <a href="#news" class="nav-link" data-route="news">News</a>
+        <a href="#join" class="nav-link" data-route="join">Join Us</a>
         <a href="#contact" class="nav-link" data-route="contact">Contact</a>
       </nav>
       <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">
@@ -1433,6 +1448,7 @@
         <a href="#publications-patents" class="mobile-sublink" data-route="publications" data-pub-cat="patents">Patents</a>
       </div>
       <a href="#news" class="nav-link" data-route="news">News</a>
+      <a href="#join" class="nav-link" data-route="join">Join Us</a>
       <a href="#contact" class="nav-link" data-route="contact">Contact</a>
     </div>
   </header>
@@ -1653,6 +1669,34 @@
         </div>
 
         <div class="editorial-list" id="newsPageMount" style="margin: 40px 0 80px;"></div>
+      </div>
+    </section>
+
+    <!-- ================= JOIN VIEW ================= -->
+    <section id="view-join" class="view-section">
+      <div class="container">
+        <div class="page-header">
+          <div class="section-kicker">Prospective Students</div>
+          <h1 class="page-title">Join Us</h1>
+          <p class="page-desc">ASRL welcomes prospective graduate and undergraduate students.</p>
+        </div>
+        <div class="join-grid">
+          <div>
+            <h2>What you can work on</h2>
+            <ul>
+              <li>Memristor and memcapacitor devices and crossbar arrays</li>
+              <li>Device fabrication, process optimization, and array measurement</li>
+              <li>Hardware neural networks and in-memory computing</li>
+              <li>Learning and inference algorithms for neuromorphic systems</li>
+            </ul>
+          </div>
+          <div>
+            <h2>How to apply</h2>
+            <p>Email the professor whose research interests you. A short introduction, your CV, and the topics you would like to explore are a good start.</p>
+            <div class="join-mail" id="joinMailMount"></div>
+            <a href="#contact" class="text-link" data-route="contact">Contact details →</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2146,6 +2190,12 @@
           </div>
         </article>
       `).join("");
+
+      // Join Us: open a Gmail draft addressed to each professor
+      document.getElementById("joinMailMount").innerHTML = DATA.professors.map(p => {
+        const url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(p.email) + "&su=" + encodeURIComponent("[ASRL] Prospective student inquiry");
+        return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">Email ${escapeHtml(p.displayName)} ↗ <span>${escapeHtml(p.email)}</span></a>`;
+      }).join("");
 
       // Contact Page Cards
       document.getElementById("contactGridMount").innerHTML = DATA.professors.map(p => `
@@ -2848,13 +2898,14 @@
     // -----------------------------
     // 6. Routing, Dynamic Page Titles, Global Delegated Clicks
     // -----------------------------
-    const validRoutes = ["home", "research", "members", "publications", "news", "contact", "admin"];
+    const validRoutes = ["home", "research", "members", "publications", "news", "join", "contact", "admin"];
     const routeTitles = {
       home: "ASRL — Advanced Semiconductor Research Laboratory | Korea University",
       research: "Research | ASRL — Korea University",
       members: "Members | ASRL — Korea University",
       publications: "Publications | ASRL — Korea University",
       news: "Lab News | ASRL — Korea University",
+      join: "Join Us | ASRL — Korea University",
       contact: "Contact | ASRL — Korea University",
       admin: "Admin Panel | ASRL — Korea University"
     };
