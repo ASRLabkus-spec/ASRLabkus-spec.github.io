@@ -11,7 +11,12 @@
   <meta property="og:title" content="ASRL — Advanced Semiconductor Research Laboratory" />
   <meta property="og:description" content="We aim for more than advanced semiconductor technology. Department of AI Semiconductor Engineering, Korea University." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="images/research_memristor.png" />
+  <meta property="og:url" content="https://asrlabkus-spec.github.io/" />
+  <meta property="og:image" content="https://asrlabkus-spec.github.io/og_card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://asrlabkus-spec.github.io/" />
 
   <script type="application/ld+json">
   {
@@ -1056,6 +1061,16 @@
     .contact-label { color: var(--ink-muted); font-weight: 500; }
     .contact-val { color: var(--ink); }
 
+    /* Keep long e-mails and addresses inside small screens */
+    .copy-email { flex-wrap: wrap; gap: 0 6px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .contact-card, .contact-row > *, .pi-meta-row > * { min-width: 0; }
+    .pi-meta-val, .contact-val, .prof-contact-bar { word-break: keep-all; }
+    @media (max-width: 680px) {
+      .contact-card { padding: 24px 20px; }
+      .contact-row { grid-template-columns: 78px minmax(0, 1fr); }
+    }
+    @media (max-width: 430px) { .pi-grid .pi-card { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; } .pi-grid .pi-meta-row { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; } }
+
     /* Join Us Page */
     .join-grid { padding: 48px 0 72px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
     .join-grid h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px; }
@@ -1574,7 +1589,7 @@
           <div class="section-kicker">Research Interests</div>
           <h1 class="page-title">Research</h1>
           <p class="page-desc">
-            Today, the semiconductor industry's progress has exploded. In line with worldwide AI semiconductor flows, we research innovative semiconductor devices and materials for advanced, efficient, and reliable applications.
+            The semiconductor industry is advancing rapidly, driven by worldwide demand for AI. We develop innovative semiconductor devices and materials for advanced, efficient, and reliable applications.
           </p>
         </div>
 
@@ -1583,7 +1598,7 @@
             <div class="research-num">01 / Neuromorphic Hardware</div>
             <h2 class="research-title">Hardware Spiking Neural Networks Based on Memcapacitors</h2>
             <p class="research-desc">
-              Device and array fabrication, characterization and modeling, implementation of hardware SNNs, and HW-SW co-optimization.
+              Device and array fabrication, characterization and modeling, implementation of hardware SNNs, and hardware-software co-optimization.
             </p>
           </div>
           <div class="figure-frame js-lightbox-trigger" data-src="images/research_memcapacitor.png" title="Click to enlarge">
@@ -1707,7 +1722,7 @@
           <div class="section-kicker">Get in Touch</div>
           <h1 class="page-title">Contact</h1>
           <p class="page-desc">
-            Department of AI Semiconductor Engineering, Korea University Sejong Campus (과학기술1관). Prospective graduate and undergraduate students are welcome to contact the professors or representative students.
+            Department of AI Semiconductor Engineering, Korea University Sejong Campus. Prospective graduate and undergraduate students are welcome to contact the professors or representative students.
           </p>
         </div>
         <div class="contact-grid" id="contactGridMount"></div>
@@ -1733,28 +1748,18 @@
               GitHub Fine-grained Personal Access Token은 서버나 코드에 저장되지 않으며, 권한이 있는 관리자만 직접 게시할 수 있습니다.
             </p>
             <div class="form-grid">
-              <div class="form-field">
-                <label class="form-label" for="ghOwner">GitHub 아이디 (Owner)</label>
-                <input class="form-input" id="ghOwner" placeholder="예: ku-asrl" />
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="ghRepo">저장소 이름 (Repository)</label>
-                <input class="form-input" id="ghRepo" placeholder="예: asrl-homepage" />
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="ghBranch">브랜치 (Branch)</label>
-                <input class="form-input" id="ghBranch" value="main" />
-              </div>
-              <div class="form-field">
+              <input type="hidden" id="ghOwner" value="asrlabkus-spec" />
+              <input type="hidden" id="ghRepo" value="asrlabkus-spec.github.io" />
+              <input type="hidden" id="ghBranch" value="main" />
+              <div class="form-field full">
                 <label class="form-label" for="ghToken">Personal Access Token (PAT)</label>
-                <input class="form-input" type="password" id="ghToken" placeholder="github_pat_..." />
+                <input class="form-input" type="password" id="ghToken" autocomplete="off" placeholder="github_pat_..." />
               </div>
               <div class="form-field full">
                 <span class="form-hint">토큰은 현재 브라우저 세션에만 보관되며, GitHub 서버에서 쓰기(push) 권한을 직접 검증합니다.</span>
               </div>
               <div class="form-field full" style="flex-direction: row; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
                 <button class="btn btn-primary" id="btnGhLogin" type="button">GitHub 관리자 로그인</button>
-                <button class="btn btn-outline" id="btnLocalAdmin" type="button">미리보기 테스트 모드 (로컬 체험)</button>
               </div>
               <div class="form-field full">
                 <span class="form-hint" id="adminLoginStatus" style="color: var(--crimson); font-weight: 500;"></span>
@@ -1850,11 +1855,11 @@
                   </div>
                   <div class="form-field">
                     <label class="form-label" for="pDate">게재/발표 월 (필수)</label>
-                    <input class="form-input" id="pDate" placeholder="예: Dec. 2026" />
+                    <input class="form-input" id="pDate" />
                   </div>
                   <div class="form-field">
                     <label class="form-label" for="pVenue">저널명 / 학회명 (필수)</label>
-                    <input class="form-input" id="pVenue" placeholder="예: Advanced Functional Materials" />
+                    <input class="form-input" id="pVenue" />
                   </div>
                   <div class="form-field full">
                     <label class="form-label" for="pTitle">논문 제목 (필수)</label>
@@ -1867,11 +1872,11 @@
                   </div>
                   <div class="form-field">
                     <label class="form-label" for="pVol">권·호·쪽수 (선택)</label>
-                    <input class="form-input" id="pVol" placeholder="예: Vol. 36, pp. 1234-1240" />
+                    <input class="form-input" id="pVol" />
                   </div>
                   <div class="form-field">
                     <label class="form-label" for="pDoi">DOI (선택)</label>
-                    <input class="form-input" id="pDoi" placeholder="예: 10.1021/acsnano.4c06942" />
+                    <input class="form-input" id="pDoi" />
                   </div>
                   <div class="form-field full">
                     <label class="form-label" for="pHighlight">강조 뱃지 (선택)</label>
@@ -1915,7 +1920,7 @@
                   </div>
                   <div class="form-field full">
                     <label class="form-label" for="nTitle">제목 (필수)</label>
-                    <input class="form-input" id="nTitle" placeholder="예: 권성빈 학생 Advanced Functional Materials 논문 게재" />
+                    <input class="form-input" id="nTitle" />
                   </div>
                   <div class="form-field full">
                     <label class="form-label" for="nDetail">상세 내용 (선택)</label>
@@ -1973,7 +1978,7 @@
     let hasUnsavedChanges = false;
     let adminSession = {
       loggedIn: false,
-      mode: null, // 'github' | 'local'
+      mode: null, // 'github'
       owner: "",
       repo: "",
       branch: "main",
@@ -2218,9 +2223,9 @@
               <div class="contact-val">${escapeHtml(p.office)}</div>
             </div>
             <div class="contact-row">
-              <div class="contact-label">대표학생</div>
+              <div class="contact-label">Student Contact</div>
               <div class="contact-val">
-                ${escapeHtml(p.repStudent)} &nbsp;·&nbsp; <button class="copy-email" data-copy="${escapeHtml(p.repEmail)}" style="display:inline-flex;">${escapeHtml(p.repEmail)} <span class="copy-badge">Copy</span></button>
+                ${escapeHtml(p.repStudent)}<br /><button class="copy-email" data-copy="${escapeHtml(p.repEmail)}" style="display:inline-flex;">${escapeHtml(p.repEmail)} <span class="copy-badge">Copy</span></button>
               </div>
             </div>
           </div>
@@ -2522,17 +2527,10 @@
       const pubBtn = document.getElementById("btnPublishGitHub");
       const bannerLabel = document.getElementById("adminBannerLabel");
 
-      if (adminSession.mode === "github") {
-        modeTitle.textContent = "GitHub 관리자 연결됨";
-        repoHint.textContent = `대상 저장소: ${adminSession.owner}/${adminSession.repo} (${adminSession.branch}) — 게시 시 30~60초 내 실제 사이트에 반영됩니다.`;
-        bannerLabel.textContent = `Admin Connected · ${adminSession.owner}/${adminSession.repo}`;
-        pubBtn.style.display = "inline-flex";
-      } else {
-        modeTitle.textContent = "로컬 미리보기 테스트 모드";
-        repoHint.textContent = "현재 브라우저 화면에서 추가/수정/삭제 및 사진 업로드를 자유롭게 테스트할 수 있습니다. 실제 사이트 반영은 GitHub 관리자 로그인 후 이용하세요.";
-        bannerLabel.textContent = "Admin Preview Mode (Local)";
-        pubBtn.style.display = "none";
-      }
+      modeTitle.textContent = "GitHub 관리자 연결됨";
+      repoHint.textContent = `대상 저장소: ${adminSession.owner}/${adminSession.repo} (${adminSession.branch}) — 게시 시 30~60초 내 실제 사이트에 반영됩니다.`;
+      bannerLabel.textContent = `Admin Connected · ${adminSession.owner}/${adminSession.repo}`;
+      pubBtn.style.display = "inline-flex";
       updatePendingBadge();
       renderAdminLists();
     }
@@ -2576,7 +2574,7 @@
       const statusEl = document.getElementById("adminLoginStatus");
 
       if (!owner || !repo || !token) {
-        statusEl.textContent = "GitHub 아이디, 저장소 이름, Personal Access Token을 모두 입력해 주세요.";
+        statusEl.textContent = "Personal Access Token을 입력해 주세요.";
         return;
       }
 
@@ -2608,10 +2606,8 @@
       }
     });
 
-    document.getElementById("btnLocalAdmin").addEventListener("click", () => {
-      adminSession = { loggedIn: true, mode: "local", owner: "", repo: "", branch: "main", token: "" };
-      openAdminWorkspace();
-      showToast("로컬 미리보기 테스트 모드로 열렸습니다.");
+    document.getElementById("ghToken").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("btnGhLogin").click();
     });
 
     document.getElementById("btnAdminLogout").addEventListener("click", logoutAdmin);
