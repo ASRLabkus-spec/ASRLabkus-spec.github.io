@@ -1072,12 +1072,9 @@
     @media (max-width: 430px) { .pi-grid .pi-card { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; } .pi-grid .pi-meta-row { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; } }
 
     /* Home hero animation */
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 40px; align-items: center; }
-    .hero-figure video { width: 100%; height: auto; aspect-ratio: 996 / 720; object-fit: cover; border-radius: 8px; display: block; background: #1c1010; }
-    .hero-figure figcaption { margin-top: 10px; font-size: 12.5px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 16px; }
-    #heroPause { font-size: 12.5px; color: var(--ink-secondary); }
-    #heroPause:hover { color: var(--crimson); }
-    @media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; } .hero-figure { max-width: 460px; } }
+    .hero { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+    .hero-figure canvas { width: 100%; height: auto; aspect-ratio: 996 / 466; border-radius: 8px; display: block; background: #1c1010 url("hero_wide.jpg") center / cover; }
+    @media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 680px) { .typing-row { display: block; min-height: 54px; } }
 
     /* Join Us Page */
@@ -1490,10 +1487,9 @@
             <span id="typedText"></span><span class="typing-cursor" aria-hidden="true"></span>
           </div>
           </div>
-          <figure class="hero-figure">
-            <video id="heroVideo" poster="hero_array.jpg" width="996" height="720" muted loop playsinline preload="none" aria-label="Illustration of a crossbar array with memory cells switching on and off"></video>
-            <figcaption><span>Illustration: memory cells switching in a crossbar array</span><button type="button" id="heroPause" hidden>Pause</button></figcaption>
-          </figure>
+          <div class="hero-figure">
+            <canvas id="heroCanvas" width="996" height="466" role="img" aria-label="Illustration of a crossbar array with memory cells switching on and off"></canvas>
+          </div>
         </div>
 
         <!-- Collapsible Dropdown for Crossbar Research Figures (closed by default) -->
@@ -3040,20 +3036,25 @@
     mobileToggle.addEventListener("click", () => mobileMenu.classList.toggle("open"));
     window.addEventListener("hashchange", navigateFromHash);
 
-    // Hero animation: still image on phones, reduced-motion and data-saver settings
+    // Hero animation, drawn on a canvas. Phones, reduced-motion and data-saver settings keep the still image.
     (function heroAnimation() {
-      const video = document.getElementById("heroVideo");
-      const btn = document.getElementById("heroPause");
+      const canvas = document.getElementById("heroCanvas");
       const still = window.matchMedia("(max-width: 680px), (prefers-reduced-motion: reduce)").matches
         || (navigator.connection && navigator.connection.saveData);
       if (still) return;
-      video.src = "hero_array.mp4";
-      const sync = () => { btn.textContent = video.paused ? "Play" : "Pause"; };
-      video.addEventListener("play", sync);
-      video.addEventListener("pause", sync);
-      btn.hidden = false;
-      btn.addEventListener("click", () => { video.paused ? video.play() : video.pause(); });
-      video.play().catch(sync);
+      const ctx = canvas.getContext("2d");
+      const video = document.createElement("video");
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.src = "hero_wide.mp4";
+      const draw = () => {
+        if (video.readyState >= 2 && canvas.offsetParent) ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        if (!video.paused) requestAnimationFrame(draw);
+      };
+      video.addEventListener("play", () => requestAnimationFrame(draw));
+      canvas.addEventListener("click", () => { video.paused ? video.play() : video.pause(); });
+      video.play().catch(() => {});
     })();
 
     // Initial render
