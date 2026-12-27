@@ -1071,6 +1071,15 @@
     }
     @media (max-width: 430px) { .pi-grid .pi-card { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; } .pi-grid .pi-meta-row { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; } }
 
+    /* Home hero animation */
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 40px; align-items: center; }
+    .hero-figure video { width: 100%; height: auto; aspect-ratio: 996 / 720; object-fit: cover; border-radius: 8px; display: block; background: #1c1010; }
+    .hero-figure figcaption { margin-top: 10px; font-size: 12.5px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 16px; }
+    #heroPause { font-size: 12.5px; color: var(--ink-secondary); }
+    #heroPause:hover { color: var(--crimson); }
+    @media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; } .hero-figure { max-width: 460px; } }
+    @media (max-width: 680px) { .typing-row { display: block; min-height: 54px; } }
+
     /* Join Us Page */
     .join-grid { padding: 48px 0 72px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
     .join-grid h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px; }
@@ -1473,12 +1482,18 @@
     <section id="view-home" class="view-section active">
       <div class="container">
         <div class="hero">
+          <div class="hero-text">
           <div class="hero-eyebrow">Department of AI Semiconductor Engineering · Korea University</div>
           <h1 class="hero-acronym">ASRL<span>.</span></h1>
           <p class="hero-fullname">Advanced Semiconductor Research Laboratory</p>
           <div class="typing-row" aria-live="polite">
             <span id="typedText"></span><span class="typing-cursor" aria-hidden="true"></span>
           </div>
+          </div>
+          <figure class="hero-figure">
+            <video id="heroVideo" poster="hero_array.jpg" width="996" height="720" muted loop playsinline preload="none" aria-label="Illustration of a crossbar array with memory cells switching on and off"></video>
+            <figcaption><span>Illustration: memory cells switching in a crossbar array</span><button type="button" id="heroPause" hidden>Pause</button></figcaption>
+          </figure>
         </div>
 
         <!-- Collapsible Dropdown for Crossbar Research Figures (closed by default) -->
@@ -3024,6 +3039,22 @@
 
     mobileToggle.addEventListener("click", () => mobileMenu.classList.toggle("open"));
     window.addEventListener("hashchange", navigateFromHash);
+
+    // Hero animation: still image on phones, reduced-motion and data-saver settings
+    (function heroAnimation() {
+      const video = document.getElementById("heroVideo");
+      const btn = document.getElementById("heroPause");
+      const still = window.matchMedia("(max-width: 680px), (prefers-reduced-motion: reduce)").matches
+        || (navigator.connection && navigator.connection.saveData);
+      if (still) return;
+      video.src = "hero_array.mp4";
+      const sync = () => { btn.textContent = video.paused ? "Play" : "Pause"; };
+      video.addEventListener("play", sync);
+      video.addEventListener("pause", sync);
+      btn.hidden = false;
+      btn.addEventListener("click", () => { video.paused ? video.play() : video.pause(); });
+      video.play().catch(sync);
+    })();
 
     // Initial render
     renderAllPublic();
